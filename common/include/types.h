@@ -3,9 +3,9 @@
  * @Date: 2025-12-22 21:48:28
  * @Version: 1.0
  * @LastEditors: harry
- * @LastEditTime: 2025-12-22 22:50:52
+ * @LastEditTime: 2025-12-29 00:16:31
  * @Description: 跨模块共享的配置、服务端点、线程安全队列、回调签名
- * @FilePath: /AI-Middle-Platform/common/include/types.h
+ * @FilePath: /AI-Communication/common/include/types.h
  */
 #pragma once
 
@@ -28,29 +28,27 @@ namespace Common
 struct RPCConfig
 {
     // RPC Server 配置
-    std::string serverAddress;                   // 服务器地址
-    int maxMessageSize = 4 * 1024 * 1024;        // 最大消息大小, 默认 4MB
-    int maxReceiveMessageSize = 4 * 1024 * 1024; // 最大接收消息大小，默认 4MB
-    int timeoutSeconds = 30;                     // 超时时间，默认 30 秒
-    int maxRetries = 3;                          // 最大重试次数，默认 3 次
-    int heartbeatIntervalSeconds = 30;           // 心跳间隔时间，默认 30 秒
-    bool enableSSL = false;                      // 是否启用 SSL，默认不启用
-    std::string sslCertPath;                     // SSL 证书路径
-    std::string sslKeyPath;                      // SSL 密钥路径
-    std::string logLevel = "INFO";               // 日志级别，默认 INFO
+    std::string serverAddress;                      // 服务器地址
+    int maxMessageSize = 4 * 1024 * 1024;           // 最大消息大小, 默认 4MB
+    int maxReceiveMessageSize = 4 * 1024 * 1024;    // 最大接收消息大小，默认 4MB
+    int timeoutSeconds = 30;                        // 超时时间，默认 30 秒
+    int maxRetries = 3;                             // 最大重试次数，默认 3 次
+    int heartbeatIntervalSeconds = 30;              // 心跳间隔时间，默认 30 秒
+    bool enableSSL = false;                         // 是否启用 SSL，默认不启用
+    std::string sslCertPath;                        // SSL 证书路径
+    std::string sslKeyPath;                         // SSL 密钥路径
+    std::string logLevel = "INFO";                  // 日志级别，默认 INFO
     std::string registryAddress = "localhost:8500"; // 服务注册中心地址
 
     // A2A 配置
-    std::string orchestratorURL = "http://localhost:5000"; // 编排器 URL
-    int orchestratorPort = 5000;                           // 编排器端口
-    std::string agentRegistryURL =
-        "http://localhost:8500"; // Agent 注册中心 URL
-    bool enableA2A = true;       // 是否启用 A2A 通信，默认启用
-    bool enableRedisTaskStore =
-        false; // 是否启用 Redis 作为任务存储，默认不启用
-    std::string redisURL = "localhost:6379"; // Redis 服务器 URL
-    int a2aTimeoutSeconds = 30;              // A2A 超时时间，默认 30 秒
-    int a2aHistoryLength = 10;               // A2A 历史记录长度，默认 10 条
+    std::string orchestratorURL = "http://localhost:5000";  // 编排器 URL
+    int orchestratorPort = 5000;                            // 编排器端口
+    std::string agentRegistryURL = "http://localhost:8500"; // Agent 注册中心 URL
+    bool enableA2A = true;                                  // 是否启用 A2A 通信，默认启用
+    bool enableRedisTaskStore = false;                      // 是否启用 Redis 作为任务存储，默认不启用
+    std::string redisURL = "localhost:6379";                // Redis 服务器 URL
+    int a2aTimeoutSeconds = 30;                             // A2A 超时时间，默认 30 秒
+    int a2aHistoryLength = 10;                              // A2A 历史记录长度，默认 10 条
 };
 
 /**
@@ -70,7 +68,8 @@ struct ServiceEndpoint
 /**
  * @brief 线程安全消息队列模板类
  */
-template <typename T> class MessageQueue
+template <typename T>
+class MessageQueue
 {
 public:
     /**
@@ -90,9 +89,7 @@ public:
      * @return 是否成功弹出消息
      * @brief 从队列中弹出消息，支持超时
      */
-    bool
-    try_pop(T &item,
-            std::chrono::milliseconds timeout = std::chrono::microseconds(0))
+    bool try_pop(T &item, std::chrono::milliseconds timeout = std::chrono::microseconds(0))
     {
         std::unique_lock<std::mutex> lock(mutex_);
         // 等待直到队列非空或超时

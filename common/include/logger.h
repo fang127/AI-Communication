@@ -3,9 +3,9 @@
  * @Date: 2025-12-21 21:59:04
  * @Version: 1.0
  * @LastEditors: harry
- * @LastEditTime: 2025-12-21 22:20:06
+ * @LastEditTime: 2025-12-29 00:16:25
  * @Description:
- * @FilePath: /AI-Middle-Platform/common/include/logger.h
+ * @FilePath: /AI-Communication/common/include/logger.h
  */
 #pragma once
 
@@ -38,15 +38,14 @@ enum class LogLevel
  */
 struct LogConfig
 {
-    LogLevel level = LogLevel::INFO;        // 默认日志级别
-    std::string logFile = "";               // 日志文件路径，空表示不写文件
-    bool consoleOutPut = true;              // 是否输出到控制台
-    bool asyncLogging = true;               // 是否异步日志
-    size_t maxFileSize = 100 * 1024 * 1024; // 日志文件最大大小，默认10MB
-    int maxFiles = 10;                      // 最大日志文件数量，默认10个
-    std::string format =
-        "[%Y-%m-%d %H:%M:%S.%f] [%l] [%t] [%s:%n] %v"; // 日志格式
-    bool colorOutput = true;                           // 是否启用彩色输出
+    LogLevel level = LogLevel::INFO;                                    // 默认日志级别
+    std::string logFile = "";                                           // 日志文件路径，空表示不写文件
+    bool consoleOutPut = true;                                          // 是否输出到控制台
+    bool asyncLogging = true;                                           // 是否异步日志
+    size_t maxFileSize = 100 * 1024 * 1024;                             // 日志文件最大大小，默认10MB
+    int maxFiles = 10;                                                  // 最大日志文件数量，默认10个
+    std::string format = "[%Y-%m-%d %H:%M:%S.%f] [%l] [%t] [%s:%n] %v"; // 日志格式
+    bool colorOutput = true;                                            // 是否启用彩色输出
 };
 
 /**

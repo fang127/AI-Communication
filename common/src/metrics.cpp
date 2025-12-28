@@ -3,7 +3,7 @@
  * @Date: 2025-12-23 01:09:03
  * @Version: 1.0
  * @LastEditors: harry
- * @LastEditTime: 2025-12-23 22:25:04
+ * @LastEditTime: 2025-12-29 00:16:34
  * @Description: 监控指标相关实现
  * @FilePath: /AI-Communication/common/src/metrics.cpp
  */
@@ -87,9 +87,7 @@ Metrics &Metrics::getInstance()
 
 void Metrics::initialize() { initializeDefaultMetrics(); }
 
-void Metrics::recordRpcRequest(const std::string &service,
-                               const std::string &method,
-                               double durationMs)
+void Metrics::recordRpcRequest(const std::string &service, const std::string &method, double durationMs)
 {
     std::ignore = service;
     std::ignore = method;
@@ -100,18 +98,14 @@ void Metrics::recordRpcRequest(const std::string &service,
     }
 }
 
-void Metrics::recordRpcResponse(const std::string &service,
-                                const std::string &method,
-                                int statusCode)
+void Metrics::recordRpcResponse(const std::string &service, const std::string &method, int statusCode)
 {
     std::ignore = service;
     std::ignore = method;
     std::ignore = statusCode;
 }
 
-void Metrics::recordRpcError(const std::string &service,
-                             const std::string &method,
-                             const std::string &errorType)
+void Metrics::recordRpcError(const std::string &service, const std::string &method, const std::string &errorType)
 {
     std::ignore = service;
     std::ignore = method;
@@ -179,18 +173,12 @@ void Metrics::recordCpuUsage(double percentage)
 std::string Metrics::exportPrometheus() const
 {
     std::ostringstream oss;
-    if (rpcRequestCounter_)
-        oss << rpcRequestCounter_->toString() << "\n";
-    if (rpcErrorCounter_)
-        oss << rpcErrorCounter_->toString() << "\n";
-    if (activeConnectionsGauge_)
-        oss << activeConnectionsGauge_->toString() << "\n";
-    if (messageCounter_)
-        oss << messageCounter_->toString() << "\n";
-    if (memoryUsageGauge_)
-        oss << memoryUsageGauge_->toString() << "\n";
-    if (cpuUsageGauge_)
-        oss << cpuUsageGauge_->toString() << "\n";
+    if (rpcRequestCounter_) oss << rpcRequestCounter_->toString() << "\n";
+    if (rpcErrorCounter_) oss << rpcErrorCounter_->toString() << "\n";
+    if (activeConnectionsGauge_) oss << activeConnectionsGauge_->toString() << "\n";
+    if (messageCounter_) oss << messageCounter_->toString() << "\n";
+    if (memoryUsageGauge_) oss << memoryUsageGauge_->toString() << "\n";
+    if (cpuUsageGauge_) oss << cpuUsageGauge_->toString() << "\n";
     return oss.str();
 }
 
@@ -198,12 +186,9 @@ std::string Metrics::exportJson() const
 {
     std::ostringstream oss;
     oss << "{";
-    if (rpcRequestCounter_)
-        oss << "\"rpcRequests\": " << rpcRequestCounter_->toString() << ",";
-    if (rpcErrorCounter_)
-        oss << "\"rpcErrors\": " << rpcErrorCounter_->get() << ",";
-    if (activeConnectionsGauge_)
-        oss << "\"activeConnections\": " << activeConnectionsGauge_->get();
+    if (rpcRequestCounter_) oss << "\"rpcRequests\": " << rpcRequestCounter_->toString() << ",";
+    if (rpcErrorCounter_) oss << "\"rpcErrors\": " << rpcErrorCounter_->get() << ",";
+    if (activeConnectionsGauge_) oss << "\"activeConnections\": " << activeConnectionsGauge_->get();
     oss << "}";
     return oss.str();
 }

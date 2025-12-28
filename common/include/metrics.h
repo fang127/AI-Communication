@@ -3,9 +3,9 @@
  * @Date: 2025-12-22 22:56:27
  * @Version: 1.0
  * @LastEditors: harry
- * @LastEditTime: 2025-12-23 01:05:17
+ * @LastEditTime: 2025-12-29 00:16:27
  * @Description: 指标监控相关
- * @FilePath: /AI-Middle-Platform/common/include/metrics.h
+ * @FilePath: /AI-Communication/common/include/metrics.h
  */
 #pragma once
 
@@ -96,10 +96,7 @@ public:
      * @brief 获取标签键值对
      * @return 标签键值对
      */
-    std::map<std::string, std::string> getLabels() const override
-    {
-        return labels_;
-    }
+    std::map<std::string, std::string> getLabels() const override { return labels_; }
 
     /**
      * @brief 将指标转换为字符串
@@ -152,10 +149,7 @@ public:
     MetricType getType() const override { return MetricType::GAUGE; }
     std::string getName() const override { return name_; }
     std::string getDescription() const override { return description_; }
-    std::map<std::string, std::string> getLabels() const override
-    {
-        return labels_;
-    }
+    std::map<std::string, std::string> getLabels() const override { return labels_; }
     std::string toString() const override;
 
     void set(double value);
@@ -199,9 +193,7 @@ public:
      * @param[in] duration_ms 请求持续时间（毫秒）
      * @brief 记录RPC请求指标
      */
-    void recordRpcRequest(const std::string &service,
-                          const std::string &method,
-                          double durationMs);
+    void recordRpcRequest(const std::string &service, const std::string &method, double durationMs);
 
     /**
      * @param[in] service 服务名称
@@ -209,9 +201,7 @@ public:
      * @param[in] statusCode 响应状态码
      * @brief 记录RPC响应指标
      */
-    void recordRpcResponse(const std::string &service,
-                           const std::string &method,
-                           int statusCode);
+    void recordRpcResponse(const std::string &service, const std::string &method, int statusCode);
 
     /**
      * @param[in] service 服务名称
@@ -219,9 +209,7 @@ public:
      * @param[in] errorType 错误类型
      * @brief 记录RPC错误指标
      */
-    void recordRpcError(const std::string &service,
-                        const std::string &method,
-                        const std::string &errorType);
+    void recordRpcError(const std::string &service, const std::string &method, const std::string &errorType);
 
     /**
      * @param[in] service 服务名称

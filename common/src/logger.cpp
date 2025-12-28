@@ -3,9 +3,9 @@
  * @Date: 2025-12-21 22:21:23
  * @Version: 1.0
  * @LastEditors: harry
- * @LastEditTime: 2025-12-22 00:30:29
+ * @LastEditTime: 2025-12-29 00:16:32
  * @Description: logger implementation
- * @FilePath: /AI-Middle-Platform/common/src/logger.cpp
+ * @FilePath: /AI-Communication/common/src/logger.cpp
  */
 
 #include "common/include/logger.h"
@@ -31,13 +31,14 @@ namespace Common
  * 3.
  * 控制符号导出：在某些情况下，可能希望控制哪些符号被导出到共享库中。将实现放在
  * cpp 文件中，可以更好地控制符号的可见性。
+ * 4.
+ * 避免重复定义：如果类的实现放在头文件中，可能会导致在多个源文件中包含该头文件时出现重复定义的问题。将实现放在
+ * cpp 文件中，可以避免这种问题。
  */
 class SimpleLogger : public Logger
 {
 public:
-    SimpleLogger()
-        : logLevel_(LogLevel::INFO), consoleOutput_(true), logFilePath_(""),
-          fileOutput_(false) {};
+    SimpleLogger() : logLevel_(LogLevel::INFO), consoleOutput_(true), logFilePath_(""), fileOutput_(false) {};
 
     /**
      * @param[in] message 日志消息
@@ -173,9 +174,7 @@ private:
         // 获取当前时间戳
         auto now = std::chrono::system_clock::now();
         std::time_t time = std::chrono::system_clock::to_time_t(now);
-        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                      now.time_since_epoch()) %
-                  1000;
+        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()) % 1000;
 
         // 格式化时间
         std::stringstream ss;
@@ -186,33 +185,18 @@ private:
         std::string levelStr;
         switch (level)
         {
-            case LogLevel::TRACE:
-                levelStr = "TRACE";
-                break;
-            case LogLevel::DEBUG:
-                levelStr = "DEBUG";
-                break;
-            case LogLevel::INFO:
-                levelStr = "INFO";
-                break;
-            case LogLevel::WARN:
-                levelStr = "WARN";
-                break;
-            case LogLevel::ERROR:
-                levelStr = "ERROR";
-                break;
-            case LogLevel::FATAL:
-                levelStr = "FATAL";
-                break;
-            default:
-                levelStr = "UNKNOWN";
-                break;
+            case LogLevel::TRACE: levelStr = "TRACE"; break;
+            case LogLevel::DEBUG: levelStr = "DEBUG"; break;
+            case LogLevel::INFO: levelStr = "INFO"; break;
+            case LogLevel::WARN: levelStr = "WARN"; break;
+            case LogLevel::ERROR: levelStr = "ERROR"; break;
+            case LogLevel::FATAL: levelStr = "FATAL"; break;
+            default: levelStr = "UNKNOWN"; break;
         }
 
         // 构建日志消息
         // 打印出来类似：[2025-12-21 22:21:23.123] [INFO] This is a log message.
-        std::string logMessage =
-            "[" + ss.str() + "] [" + levelStr + "] " + message;
+        std::string logMessage = "[" + ss.str() + "] [" + levelStr + "] " + message;
         if (!file.empty())
         {
             logMessage += " [" + file;
@@ -300,10 +284,7 @@ void setLogLevel(LogLevel level) { loggerInstance.setLogLevel(level); }
  * @param[in] filePath 日志文件路径
  * @brief 便利函数，设置日志文件路径
  */
-void setLogFile(const std::string &filePath)
-{
-    loggerInstance.setLogFile(filePath);
-}
+void setLogFile(const std::string &filePath) { loggerInstance.setLogFile(filePath); }
 
 } // namespace Common
 } // namespace AgentRPC

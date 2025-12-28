@@ -3,6 +3,7 @@ cmake_minimum_required(VERSION 3.15)
 # 源文件
 set(COMMON_SRC 
     src/logger.cpp
+    src/metrics.cpp
 )
 
 # 创建静态库
