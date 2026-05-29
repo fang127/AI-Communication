@@ -1,13 +1,48 @@
 cmake_minimum_required(VERSION 3.15)
-
-project(AgentCommunication VERSION 1.0 LANGUAGES CXX)
+project(AgentCommunicationRPC VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 
-# 包含公共头文件目录
+# 启用测试
+enable_testing()
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# 查找项目依赖
+include(cmake/Dependencies.cmake)
+
+# 包含目录
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/proto/generated)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/common/include)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/registry/include)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/server/include)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/client/include)
 
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -O0 -g")
+# 设置编译选项
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -O2")
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -DDEBUG")
+endif()
 
-# 添加公共模块子目录
+# A2A模块包含目录
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/a2a/include)
+
+# A2A适配层包含目录
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/a2a_adapter/include)
+
+# Orchestrator模块包含目录
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/orchestrator/include)
+
+# 添加子目录
+add_subdirectory(proto)
 add_subdirectory(common)
+add_subdirectory(registry)
+add_subdirectory(a2a)
+add_subdirectory(a2a_adapter)
+add_subdirectory(orchestrator)
+# MCP模块 - 用于 AI Agent 工具集成
+add_subdirectory(mcp)
+# add_subdirectory(ai_interface)
+add_subdirectory(server)
+add_subdirectory(client)
+add_subdirectory(examples)
+add_subdirectory(tests)
